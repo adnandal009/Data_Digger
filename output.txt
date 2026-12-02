@@ -198,7 +198,9 @@ mysql> CREATE TABLE IF NOT EXISTS OrderDetails (
     ->     OrderID INT,
     ->     ProductID INT,
     ->     Quantity INT NOT NULL,
-    ->     SubTotal DECIMAL(10,2) NOT NULL
+    ->     SubTotal DECIMAL(10,2) NOT NULL,
+    ->     FOREIGN KEY (OrderID) REFERENCES Orders(OrderID),
+    ->     FOREIGN KEY (ProductID) REFERENCES Products(ProductID)
     -> );
 Query OK, 0 rows affected (0.02 sec)
 

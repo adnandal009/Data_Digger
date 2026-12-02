@@ -149,7 +149,7 @@ data-digger/
 │
 ├── main.sql
 ├── output.png
-── README.md
+|__ README.md
 
 
 ```

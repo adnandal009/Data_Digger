@@ -1,9 +1,10 @@
+
 CREATE DATABASE IF NOT EXISTS data_digger;
 USE data_digger;
 CREATE TABLE  IF NOT EXISTS customers (
     CustomerID INT AUTO_INCREMENT PRIMARY KEY,
     Name VARCHAR(30) NOT NULL,
-    Email VARCHAR(20) NOT NULL,
+    Email VARCHAR(50) NOT NULL,
     Address VARCHAR(35) NOT NULL
     );
 
@@ -22,7 +23,8 @@ SELECT * FROM customers;
 
 SELECT * FROM customers WHERE Name='Alice Mehta';
 
-DELETE FROM customers WHERE CustomerID=106;
+DELETE FROM customers WHERE CustomerID=6;
+
 
 CREATE TABLE  IF NOT EXISTS Orders (
     OrderID INT AUTO_INCREMENT PRIMARY KEY,
@@ -42,9 +44,11 @@ VALUES
 
 SELECT * FROM Orders;
 
-UPDATE Orders SET TotalAmount=1800.00 WHERE CustomerID=103;
+UPDATE Orders SET TotalAmount=1800.00 WHERE OrderID=103;
 
 DELETE FROM Orders WHERE OrderID=105;
+
+
 
 SELECT * FROM Orders WHERE OrderDate BETWEEN '2026-11-01' AND '2026-11-30';
 
@@ -53,6 +57,8 @@ SELECT MAX(TotalAmount) AS MaximumAmount FROM Orders;
 SELECT MIN(TotalAmount) AS MinimumAmount FROM Orders;
 SELECT AVG(TotalAmount) AS AverageAmount FROM Orders;
 
+
+
 CREATE TABLE  IF NOT EXISTS Products (
     ProductID INT AUTO_INCREMENT PRIMARY KEY,
     ProductName VARCHAR(30) NOT NULL,
@@ -60,11 +66,10 @@ CREATE TABLE  IF NOT EXISTS Products (
     Stock INT NOT NULL
 );
 
-INSERT INTO Products (ProductName, Price, Stock) VALUES ('Laptop', 55000.00, 10),
+INSERT INTO Products (ProductName, Price, Stock) VALUES 
+('Laptop', 55000.00, 10),
 ('Mobile', 25000.00, 20),
 ('Keyboard', 1500.00, 30),
-('Mouse', 800.00, 50),
-('Monitor', 12000.00, 15),
 ('MousePad', 200.00,0);
 
 SELECT * FROM Products ORDER BY Price DESC;
@@ -79,26 +84,28 @@ SELECT ProductName, MAX(Price) AS MaximumPrice FROM Products GROUP BY ProductNam
 
 SELECT ProductName, MIN(Price) AS MinimumPrice FROM Products GROUP BY ProductName ;
 
+
 CREATE TABLE IF NOT EXISTS OrderDetails (
     OrderDetailID INT AUTO_INCREMENT PRIMARY KEY,
     OrderID INT,
     ProductID INT,
     Quantity INT NOT NULL,
-    SubTotal DECIMAL(10,2) NOT NULL
+    SubTotal DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (OrderID) REFERENCES Orders(OrderID),
+    FOREIGN KEY (ProductID) REFERENCES Products(ProductID)
+
 );
 
 INSERT INTO OrderDetails (OrderID, ProductID, Quantity, SubTotal)
 VALUES
 (101, 1, 2, 110000.00),
 (102, 2, 1, 25000.00),
-(103, 3, 3, 6000.00),
-(104, 4, 2, 1600.00),
-(105, 5, 1, 12000.00);
+(103, 3, 3, 6000.00);
 
 SELECT *  FROM OrderDetails;
 
 SELECT SUM(SubTotal) AS Total_Revenue FROM OrderDetails;
 
-SELECT ProductID,MAX(Quantity) AS Top_3 FROM OrderDetails GROUP BY ProductID HAVING MAX(SubTotal) LIMIT 3;
+SELECT ProductID, SUM(Quantity) AS TotalQuantity FROM OrderDetails GROUP BY ProductID ORDER BY TotalQuantity DESC LIMIT 3;
 
 SELECT ProductID,COUNT(*) AS Total_Counts FROM OrderDetails GROUP BY ProductID;

@@ -99,6 +99,6 @@ SELECT *  FROM OrderDetails;
 
 SELECT SUM(SubTotal) AS Total_Revenue FROM OrderDetails;
 
-SELECT ProductID,MAX(SubTotal) AS Top_3 FROM OrderDetails GROUP BY ProductID HAVING MAX(SubTotal) LIMIT 3;
+SELECT ProductID,MAX(Quantity) AS Top_3 FROM OrderDetails GROUP BY ProductID HAVING MAX(SubTotal) LIMIT 3;
 
 SELECT ProductID,COUNT(*) AS Total_Counts FROM OrderDetails GROUP BY ProductID;
